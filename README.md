@@ -1,12 +1,31 @@
 # Flexible Polymer Radiation Shielding
 
-## Overview
-
-I wanted to see how close flexible polymers could come to HDPE's radiation-shielding performance when compared by mass. A material that needs more thickness might still be useful if it weighs less, so I compared the materials by **areal density**: the mass of shielding per unit area.
-
-I built Geant4 simulations and a Python analysis workflow to compare TPU, PDMS, and polyimide against high-density polyethylene (HDPE). In the initial screen, **TPU reached 96.4% of HDPE's mass efficiency** under the solar-proton weighting used here.
+I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. Using Geant4, I simulated proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal densities**: the mass of shielding per unit area. I used NIST PSTAR stopping-power data to check the simulation model.
 
 This project was **accepted for a poster presentation at the 2026 Materials Research Society Fall Meeting**.
+
+## Results
+
+In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass efficiency** under the **20–75 MeV solar-proton weighting** used here.
+
+| Material | Weighted shielding factor relative to HDPE |
+| --- | ---: |
+| HDPE | 1.000 (reference) |
+| TPU | 0.964 |
+| PDMS | 0.924 |
+| Polyimide | 0.921 |
+
+These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means matching HDPE's stopping areal density; a lower factor means more mass was needed to reach the detected dose plateau. This is a mass-efficiency metric, rather than the fraction of radiation blocked.
+
+![Relative shielding factors across proton energies, with solar-proton weights shown as bars.](Analysis/graphs/all_materials_f_for_energies.png)
+
+*The lines show how the comparison changes with proton energy. The bars show how strongly each energy contributes to the weighted result.*
+
+![Areal density at the detected dose plateau for each material across proton energies.](Analysis/graphs/all_materials_plateau_start_vs_energy.png)
+
+*The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.*
+
+Uncertainty estimates are saved in [relative_shielding_uncertainty.csv](Analysis/tables/relative_shielding_uncertainty.csv).
 
 ## Materials
 
@@ -47,27 +66,6 @@ I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene a
 *The Kapton range comparison uses the stopping-power integration described above.*
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
-
-## Results
-
-| Material | Weighted shielding factor relative to HDPE |
-| --- | ---: |
-| HDPE | 1.000 (reference) |
-| TPU | 0.964 |
-| PDMS | 0.924 |
-| Polyimide | 0.921 |
-
-These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means matching HDPE's stopping areal density; a lower factor means more mass was needed to reach the detected dose plateau. This is a mass-efficiency metric, rather than the fraction of radiation blocked.
-
-![Relative shielding factors across proton energies, with solar-proton weights shown as bars.](Analysis/graphs/all_materials_f_for_energies.png)
-
-*The lines show how the comparison changes with proton energy. The bars show how strongly each energy contributes to the weighted result.*
-
-![Areal density at the detected dose plateau for each material across proton energies.](Analysis/graphs/all_materials_plateau_start_vs_energy.png)
-
-*The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.*
-
-Uncertainty estimates are saved in [relative_shielding_uncertainty.csv](Analysis/tables/relative_shielding_uncertainty.csv).
 
 ## Repository Structure
 
