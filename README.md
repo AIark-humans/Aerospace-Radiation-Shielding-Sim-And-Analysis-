@@ -97,42 +97,6 @@ The electronics model uses a populated four-layer PCB to study how shielding aff
 | [results.py](results.py) | Generates comparison plots |
 | [Analysis/tables/](Analysis/tables/) / [Analysis/graphs/](Analysis/graphs/) | Saved results and figures |
 
-## Usage
-
-### Inspect the existing results
-
-The sweep CSVs, summary tables, and figures are already included. You can inspect them without installing Geant4 or running a simulation.
-
-### Run the Python analysis
-
-From the repository root:
-
-```bash
-python -m pip install numpy pandas matplotlib scipy
-python analysis.py
-```
-
-The current analysis scripts use Windows-style output paths. Run this workflow on Windows; those paths need to be adapted before running the full pipeline on Linux or macOS. Close the fluence plot windows when they appear so the analysis can continue.
-
-The workflow writes to `Analysis/tables/` and `Analysis/graphs/`, replacing generated files in those locations.
-
-### Build an existing Geant4 simulation
-
-You need a C++ compiler, CMake 3.16 or newer, and a configured Geant4 installation with the UI and visualization components requested by the CMake project.
-
-For HDPE, configure a fresh build directory from the repository root:
-
-```bash
-cmake -S AeroSpaceSim_HDPE -B AeroSpaceSim_HDPE/build-local
-cmake --build AeroSpaceSim_HDPE/build-local --config Release
-```
-
-If CMake cannot find Geant4, add `-DGeant4_DIR=/path/to/Geant4/lib/cmake/Geant4`, using your installation's actual path.
-
-Run the resulting `sim` executable **from `AeroSpaceSim_HDPE/build-local/`**, since the program writes to `../data/shielding_parameter_sweep.csv`. On Windows, the executable may be `Release/sim.exe`, depending on the CMake generator. The other materials use the same steps with their corresponding folder names. Running a sweep overwrites that material's saved sweep CSV.
-
-The checked-in `build/` folders contain files from the original Windows machine. Use a fresh build directory for your own compiler and Geant4 installation.
-
 ## Related Work
 
 [HELIOS](https://github.com/AIark-humans/MaterialTest-PUBLIC) is my collaborative project on a flexible multilayer shield for spacecraft electronics. This study examines how individual flexible polymers compare with HDPE by mass.
