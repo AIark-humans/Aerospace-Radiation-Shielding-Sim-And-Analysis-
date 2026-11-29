@@ -67,18 +67,6 @@ I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene a
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
 
-## PCB simulation
-
-The electronics model uses a populated four-layer PCB to study how shielding affects proton exposure.
-
-![Simulated PCB with copper traces, mounted components, and the shield outlined in blue.](Analysis/graphs/pcb-model.png)
-
-*The blue outline marks the shield. Purple regions show the silicon dies.*
-
-![Cyan proton track passing through the shield and into the PCB's memory die.](Analysis/graphs/pcb-proton-event.png)
-
-*In this replay, a modeled memory cell crossed the threshold for a single-event upset.*
-
 ## Repository Structure
 
 | File or folder | Purpose |
