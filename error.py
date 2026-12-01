@@ -14,27 +14,21 @@ def calculate_monte_carlo_uncertainty(data_csv, output_csv):
         reader = DictReader(input_file)
         rows = []
         for row in reader:
-            N = float(row["number_of_primary_particles"])
-            S1 = float(row["total_energy_deposited_organ_MeV"])
-            S2 = float(row["total_energy_deposited_organ_squared_MeV"])
+            N = int(row["number_of_primary_particles"])
+            total = float(row["equivalent_dose_Sv"])
+            moment = row.get("equivalent_dose_squared_Sv2", "")
+            uncertainty = None
+            if moment and N > 1 and total > 0:
+                second = float(moment)
+                # Unbiased sample variance of whole-event weighted dose,
+                # including the zero-deposition primary events.
+                numerator = second - total * total / N
+                if numerator < -1e-8 * max(second, total * total / N):
+                    raise ValueError("Inconsistent equivalent-dose second moment")
+                variance = max(numerator, 0.0) / (N - 1)
+                uncertainty = math.sqrt(variance / N) / (total / N)
 
-
-            # Avoid division errors for zero deposition
-            if N <= 0 or S1 <= 0:
-                uncertainty = None
-
-            else:
-                # Mean deposited energy per event
-                mean_energy = S1 / N
-                # Variance of the mean
-                variance = ((S2 / N) - (mean_energy ** 2)) / N
-                # Numerical rounding can make tiny negatives
-                variance = max(variance, 0)
-                standard_error = math.sqrt(variance)
-                relative_uncertainty = (standard_error/mean_energy)
-                uncertainty = relative_uncertainty
-
-            row["organ_dose_statistical_uncertainty_fractional"] = uncertainty
+            row["equivalent_dose_statistical_uncertainty_fractional"] = uncertainty
             if uncertainty is not None:
                 uncertainties.append(uncertainty)
 
@@ -76,7 +70,7 @@ def sample_nonnegative_dose(mean_dose, uncertainty_percent, sigma_level, rng):
     return rng.lognormal(mean=mu_log, sigma=sigma_log)
 
 
-def monte_carlo_plateau_uncertainty(data_csv, output_csv, runs_output_csv=None, sigma_level=3.0, dose_column="equivalent_dose", uncertainty_column="organ_dose_statistical_uncertainty_fractional", relative_slope_tolerance=0.10, iterations=10_000, random_seed=20260730):
+def monte_carlo_plateau_uncertainty(data_csv, output_csv, runs_output_csv=None, sigma_level=1.0, dose_column="equivalent_dose_Sv", uncertainty_column="equivalent_dose_statistical_uncertainty_fractional", relative_slope_tolerance=0.10, iterations=10_000, random_seed=20260730):
     # 1. Read and organize simulation data
     curves = defaultdict(lambda: defaultdict(list))
     with Path(data_csv).open(newline="", encoding="utf-8-sig") as csv_file:
@@ -105,6 +99,9 @@ def monte_carlo_plateau_uncertainty(data_csv, output_csv, runs_output_csv=None, 
             density = np.array([point[0] for point in points])
             dose = np.array([point[1] for point in points])
             uncertainty = np.array([point[2] for point in points])
+
+            if not np.all(np.isfinite(uncertainty)):
+                continue  # archived sweeps lack valid whole-event second moments
 
             # 4. Detect plateau in the original data
             original_plateau = (detect_plateau_general(dose, density, relative_slope_tolerance)[0])
@@ -226,6 +223,8 @@ def monte_carlo_plateau_uncertainty(data_csv, output_csv, runs_output_csv=None, 
 
 
     # 9. Write results to CSV
+    if not results:
+        return []
     fieldnames = list(results[0].keys())
 
     with Path(output_csv).open("w", newline="", encoding="utf-8") as csv_file:
@@ -233,7 +232,7 @@ def monte_carlo_plateau_uncertainty(data_csv, output_csv, runs_output_csv=None, 
         writer.writeheader()
         writer.writerows(results)
 
-    if runs_output_csv is not None:
+    if runs_output_csv is not None and run_results:
         run_fieldnames = list(run_results[0].keys())
         with Path(runs_output_csv).open("w", newline="", encoding="utf-8") as csv_file:
             writer = DictWriter(csv_file, fieldnames=run_fieldnames)

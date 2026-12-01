@@ -25,9 +25,9 @@ These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_e
 
 *The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.*
 
-Perturbation intervals (not total model uncertainty) are saved in [relative_shielding_uncertainty.csv](Analysis/tables/relative_shielding_uncertainty.csv).
+The [archived perturbation intervals](Analysis/tables/relative_shielding_uncertainty.csv) use a legacy per-particle-type second moment and a three-sigma perturbation scale; they are not corrected sampling intervals. Updated code records whole-event weighted dose moments for future runs.
 
-The endpoint is a detected plateau boundary on the discrete sweep grid; 70 and 75 MeV reach the upper boundary for all four materials and are unresolved beyond it. The 20–75 MeV weights are illustrative rather than a mission-specific exposure prediction. Archived equivalent-dose values use Geant4 internal units and should not be interpreted directly as sieverts; the relative factors are reported as dimensionless ratios.
+The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Excluding those bins and renormalizing the retained weights gives TPU approximately 0.962 instead of 0.964. The updated analysis rejects sweep-edge endpoints. Archived raw dose columns use Geant4 internal units; the current exporter and analysis convert them to Gy/Sv. Original data and tables are retained unchanged.
 
 ## Materials
 
@@ -54,6 +54,14 @@ I simulated protons passing through a shield and into a tissue phantom, then mea
 | Fluence-weighted comparison | 20–75 MeV, using the approximation in `sep_weighting.py` |
 
 The analysis combines the simulation outputs, finds the start of each dose plateau, compares the required areal density against HDPE, and estimates uncertainty by perturbing the dose curves. The saved data contain **700 sweep points per material**.
+
+### Solar-proton weighting
+
+The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled JPL 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes a zero cumulative fluence at 100 MeV, differences adjacent values to approximate differential fluence, fits a power law, then integrates and normalizes 5 MeV bins centered at 20–75 MeV (17.5–77.5 MeV integration bounds). This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
+
+### Reanalysis
+
+Run `python analysis.py` with NumPy, SciPy, pandas and Matplotlib installed. The script writes corrected-unit derived tables and figures to `generated_analysis/`, leaving the archived outputs intact. It skips corrected uncertainty estimates when whole-event moments are unavailable. No new transport trials are required for the central comparison.
 
 ## Validation
 

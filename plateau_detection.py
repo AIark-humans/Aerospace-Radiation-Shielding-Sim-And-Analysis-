@@ -132,6 +132,9 @@ def detect_plateau_general(dose, areal_density, relative_slope_tolerance=0.90):
     # The plateau begins at the end of the steepest linear region.
 
     plateau_start = steepest_segment["end"]
+    # A sweep-edge endpoint is unresolved: no subsequent sample can confirm it.
+    if plateau_start >= areal_density[-1]:
+        return None, segments
     return plateau_start, segments
 
 
@@ -307,7 +310,7 @@ def create_example_plots(data_csv, material="HDPE", energies=(5, 10, 20), save_p
             )
 
             equivalent_dose = float(
-                row["equivalent_dose"]
+                row["equivalent_dose_Sv"]
             )
 
             curves[energy].append(

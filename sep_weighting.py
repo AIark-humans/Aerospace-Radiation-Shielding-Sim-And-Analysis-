@@ -5,8 +5,9 @@ from scipy.optimize import curve_fit
 from scipy.integrate import quad
 
 
-# JPL 1991 Interplanetary Fluence Model
-# Values are cumulative fluences F(>E)
+# Illustrative cumulative fluence inputs, historically labeled JPL 1991.
+# Exact mission duration/confidence curve not recorded; 100 MeV zero is
+# an assumed endpoint, not a measured JPL value. See README for scope.
 fluence_data = {
     1: 2.9e11,
     4: 1.0e11,
