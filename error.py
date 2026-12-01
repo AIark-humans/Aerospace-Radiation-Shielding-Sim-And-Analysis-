@@ -18,7 +18,9 @@ def calculate_monte_carlo_uncertainty(data_csv, output_csv):
             total = float(row["equivalent_dose_Sv"])
             moment = row.get("equivalent_dose_squared_Sv2", "")
             uncertainty = None
-            if moment and N > 1 and total > 0:
+            if moment and N > 1 and total == 0 and float(moment) == 0:
+                uncertainty = 0.0
+            elif moment and N > 1 and total > 0:
                 second = float(moment)
                 # Unbiased sample variance of whole-event weighted dose,
                 # including the zero-deposition primary events.
