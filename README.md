@@ -59,10 +59,6 @@ The analysis combines the simulation outputs, finds the start of each dose plate
 
 The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled JPL 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes a zero cumulative fluence at 100 MeV, differences adjacent values to approximate differential fluence, fits a power law, then integrates and normalizes 5 MeV bins centered at 20–75 MeV (17.5–77.5 MeV integration bounds). This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
 
-### Reanalysis
-
-Run `python analysis.py` with NumPy, SciPy, pandas and Matplotlib installed. The script writes corrected-unit derived tables and figures to `generated_analysis/`, leaving the archived outputs intact. It skips corrected uncertainty estimates when whole-event moments are unavailable. No new transport trials are required for the central comparison.
-
 ## Validation
 
 I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene and Kapton. The validation scripts also calculate CSDA range by integrating inverse stopping power, anchored to the PSTAR range at 5 MeV.
