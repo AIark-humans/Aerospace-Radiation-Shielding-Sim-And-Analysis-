@@ -42,7 +42,7 @@ This repository documents the initial comparative screening of four shielding ma
 
 ## Methodology
 
-I simulated protons passing through a shield and into a tissue phantom, then measured how the dose changed as I added more shielding.
+I simulated protons passing through a shield and into a tissue phantom, then measured how the dose changed as more shielding was added.
 
 | Setting | Value in the included shielding sweeps |
 | --- | --- |
@@ -103,32 +103,6 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
 
 *In this 40 MeV replay, a modeled memory cell crossed the upset threshold.*
 
-### Build and run
-
-Use a C++17 compiler and Geant4 11.3 with its physics datasets and visualization support. If needed, set `Geant4_DIR` to the directory containing `Geant4Config.cmake`.
-
-```sh
-cmake -S PCBModel -B build
-cmake --build build --config Release
-./build/matTest --events 20000 --energy 40
-```
-
-With Visual Studio on Windows, run `.\build\Release\matTest.exe` with the same arguments.
-
-The default run compares a bare PCB with the dummy stack. `electronics_upsets.csv` identifies the dummy shield as `three_dummy_layers` and reports the layer count, material order, and upset statistics. `electronics_upsets_candidates.csv` records the cells and particle steps that crossed the threshold. Use `--shield-material G4_Al` or `--shield-material HDPE` for a single-material comparison.
-
-Run `matTest --vis` to open the board viewer. To replay the event pictured above, use `--beam-target memory --replay-event 1 --replay-scenario shielded --vis` with the default shield settings.
-
-### Reference PCB parameter sweep
-
-The `--sweep` mode uses a reference energy and thickness grid. It compares aluminium, HDPE, and the three dummy layers at 10, 25, 50, 100, and 300 MeV and 20–150 mm total shield thickness in 5 mm increments. The simulated quantities in this PCB sweep are upset candidates and their probabilities.
-
-This example runs the three shield configurations at 100 MeV and 25 mm total thickness.
-
-```sh
-./build/matTest --sweep --energy 100 --shield-thickness-mm 25 --events 1000 --output pcb_sweep.csv
-```
-
 ## Repository Structure
 
 | File or folder | Purpose |
@@ -148,6 +122,3 @@ This example runs the three shield configurations at 100 MeV and 25 mm total thi
 | [results.py](results.py) | Generates comparison plots |
 | [Analysis/tables/](Analysis/tables/) / [Analysis/graphs/](Analysis/graphs/) | Saved results and figures |
 
-## Related Work
-
-[HELIOS](https://github.com/AIark-humans/MaterialTest-PUBLIC) is my collaborative project on a flexible multilayer shield for spacecraft electronics. This study examines how individual flexible polymers compare with HDPE by mass.
