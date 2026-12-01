@@ -36,6 +36,7 @@ struct RunSummary {
 	G4double neutronDoseOrgan = 0.0;
 	G4double gammaDoseOrgan = 0.0;
 	G4double equivalentDose = 0.0;
+	G4double equivalentDoseSquared = 0.0;
 };
 
 class RunAction : public G4UserRunAction {
@@ -71,6 +72,7 @@ private:
 	std::map<G4String, G4double> fDoseByParticleType;
 	G4double organEnergyDepositedSquared = 0.0;
 	G4double equivalent_dose = 0.0;
+	G4double equivalentDoseSquared = 0.0;
 	static RunAction* fInstance;
 };
 

@@ -42,6 +42,7 @@ void RunAction::BeginOfRunAction(const G4Run*)
 	fEnergyByParticleType.clear();
 	fDoseByParticleType.clear();
 	organEnergyDepositedSquared = 0.0;
+	equivalentDoseSquared = 0.0;
 	equivalent_dose = 0.0;
 }
 
@@ -67,6 +68,9 @@ void RunAction::RecordDose(G4int eventID, const G4String& volumeName, G4double e
 
 	fRecords.push_back({eventID, volumeName, energyDeposited, mass, dose});
 	fEnergyByVolume[volumeName] += energyDeposited;
+	if (volumeName == "organ") {
+		organEnergyDepositedSquared += energyDeposited * energyDeposited;
+	}
 	fDoseByVolume[volumeName] += dose;
 	fMassByVolume[volumeName] = mass;
 
@@ -82,7 +86,6 @@ void RunAction::RecordOrganParticleDose(G4int, const G4String& particleType, G4d
 	const G4double dose = energyDeposited / mass;
 	fEnergyByParticleType[particleType] += energyDeposited;
 	fDoseByParticleType[particleType] += dose;
-	organEnergyDepositedSquared += energyDeposited * energyDeposited;
 }
 
 G4double RunAction::RadiationWeightingFactor(const G4String& particleType, G4double energy)
@@ -114,7 +117,9 @@ void RunAction::AddEquivalentDoseContribution(G4double weightedEnergyDeposited, 
 		return;
 	}
 
-	equivalent_dose += weightedEnergyDeposited / mass;
+	const G4double eventDose = weightedEnergyDeposited / mass;
+	equivalent_dose += eventDose;
+	equivalentDoseSquared += eventDose * eventDose;
 }
 
 void RunAction::EndOfRunAction(const G4Run*)
@@ -152,6 +157,7 @@ RunSummary RunAction::GetRunSummary() const
 
 	summary.organEnergyDepositedSquared = organEnergyDepositedSquared;
 	summary.equivalentDose = equivalent_dose;
+	summary.equivalentDoseSquared = equivalentDoseSquared;
 
 	for (const auto& record : fRecords) {
 		if (record.volumeName == "skin") {

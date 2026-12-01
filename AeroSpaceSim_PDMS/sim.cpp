@@ -121,7 +121,7 @@ namespace {
 		    << "total_energy_deposited_detector_MeV,"
 		    << "total_energy_deposited_skin_MeV,"
 		    << "total_energy_deposited_organ_MeV,"
-			<< "total_energy_deposited_organ_squared_MeV,"
+			<< "total_energy_deposited_organ_squared_MeV2,"
 		    << "total_absorbed_dose_detector_Gy,"
 		    << "total_absorbed_dose_skin_Gy,"
 		    << "total_absorbed_dose_organ_Gy,"
@@ -136,10 +136,11 @@ namespace {
 		    << "detector_mass_kg,"
 		    << "scored_skin_events,"
 		    << "scored_organ_events,"
-		    << "proton_dose_organ,"
-		    << "neutron_dose_organ,"
-		    << "gamma_dose_organ,"
-			<< "equivalent_dose"
+		    << "proton_dose_organ_Gy,"
+		    << "neutron_dose_organ_Gy,"
+		    << "gamma_dose_organ_Gy,"
+			<< "equivalent_dose_Sv,"
+			<< "equivalent_dose_squared_Sv2"
 		    << '\n';
 	}
 
@@ -168,10 +169,11 @@ namespace {
 		    << summary.detectorMass / kg << ','
 		    << summary.scoredSkinEvents << ','
 		    << summary.scoredOrganEvents << ','
-			<< summary.protonDoseOrgan << ','
-			<< summary.neutronDoseOrgan << ','
-			<< summary.gammaDoseOrgan << ','
-			<< summary.equivalentDose
+			<< summary.protonDoseOrgan / gray << ','
+			<< summary.neutronDoseOrgan / gray << ','
+			<< summary.gammaDoseOrgan / gray << ','
+			<< summary.equivalentDose / gray << ','
+			<< summary.equivalentDoseSquared / (gray * gray)
 		    << '\n';
 	}
 
