@@ -1,6 +1,6 @@
 # Flexible Polymer Radiation Shielding
 
-I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. Using Geant4, I simulated proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal densities**: the mass of shielding per unit area. I used NIST PSTAR stopping-power data to check the simulation model.
+I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I developed a Geant4 simulation and analysis workflow to model proton transport through TPU, PDMS, polyimide, and HDPE and compare their shielding performance at equal **areal densities**: the mass of shielding per unit area. I validated the simulated proton stopping powers against NIST PSTAR reference data.
 
 This project was **accepted for a poster presentation at the 2026 Materials Research Society Fall Meeting**.
 
@@ -36,7 +36,7 @@ Uncertainty estimates are saved in [relative_shielding_uncertainty.csv](Analysis
 | Polydimethylsiloxane (PDMS) | Silicone candidate | `Silicone` |
 | Polyimide | Kapton-based comparison | `Polyimide` |
 
-This public snapshot contains the initial four-material comparison. Later optimized formulations are not included here.
+This repository documents the initial comparative screening of four shielding materials.
 
 ## Methodology
 
