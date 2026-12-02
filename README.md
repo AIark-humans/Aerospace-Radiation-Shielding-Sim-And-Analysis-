@@ -75,11 +75,32 @@ Across the 51 saved energy points from 5 to 500 MeV, the normalized stopping-pow
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
 
-## Electronics Radiation Transport Model
+## Repository Structure
+
+| File or folder | Purpose |
+| --- | --- |
+| [AeroSpaceSim_HDPE/](AeroSpaceSim_HDPE/) | HDPE simulation and saved sweep data |
+| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS simulation and data; labelled `Silicone` internally |
+| [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide simulation and data |
+| [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU simulation and data |
+| [pstar_validation_new/](pstar_validation_new/) | Stopping-power validation code and PSTAR comparisons |
+| [PCBModel/](PCBModel/) | Supplementary electronics transport model and modeled upset candidates |
+| [analysis.py](analysis.py) | Entry point for the Python analysis |
+| [processing.py](processing.py) | Combines the shielding-sweep CSVs |
+| [plateau_detection.py](plateau_detection.py) | Detects dose plateaus using piecewise-linear curves |
+| [rel_shielding.py](rel_shielding.py) | Calculates relative shielding factors |
+| [sep_weighting.py](sep_weighting.py) | Builds solar energetic proton fluence weights |
+| [error.py](error.py) | Estimates dose, plateau, and shielding-factor uncertainty |
+| [results.py](results.py) | Generates comparison plots |
+| [Analysis/tables/](Analysis/tables/) / [Analysis/graphs/](Analysis/graphs/) | Saved results and figures |
+
+## Research Extension: PCB Radiation Transport
+
+As an extension of the flexible-polymer shielding study, I explored how the radiation-transport methodology could be applied to spacecraft electronics rather than a tissue phantom. This supplementary model investigates energy deposition in sensitive silicon regions and provides a starting point for future evaluation of flexible shielding configurations around electronics.
 
 The Geant4 model uses a populated 80 × 55 mm four-layer PCB. Sensitive silicon cells in the microcontroller and memory register single-event upset (SEU) candidates when estimated collected charge reaches 0.20 fC within 100 ps under the default settings.
 
-The board is a separate simulation extension, not the tissue-phantom material ranking. The sensitive-cell charge threshold is a generic screening assumption, not a device-calibrated bit-flip rate.
+The PCB results are not part of the four-polymer comparison or its reported shielding factors. The reference stack below is an electronics-model example, not an optimized flexible-polymer shield. The sensitive-cell charge threshold is a generic screening assumption, not a device-calibrated bit-flip rate.
 
 ### Reference multilayer shielding configuration
 
@@ -98,23 +119,3 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
 ![Cyan proton track through the three dummy layers and into the PCB's memory die.](assets/pcb/pcb-proton-event.png)
 
 *In this 40 MeV replay, a modeled memory cell crossed the upset threshold.*
-
-## Repository Structure
-
-| File or folder | Purpose |
-| --- | --- |
-| [AeroSpaceSim_HDPE/](AeroSpaceSim_HDPE/) | HDPE simulation and saved sweep data |
-| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS simulation and data; labelled `Silicone` internally |
-| [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide simulation and data |
-| [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU simulation and data |
-| [pstar_validation_new/](pstar_validation_new/) | Stopping-power validation code and PSTAR comparisons |
-| [PCBModel/](PCBModel/) | Separate reference PCB transport simulation and modeled upset candidates |
-| [analysis.py](analysis.py) | Entry point for the Python analysis |
-| [processing.py](processing.py) | Combines the shielding-sweep CSVs |
-| [plateau_detection.py](plateau_detection.py) | Detects dose plateaus using piecewise-linear curves |
-| [rel_shielding.py](rel_shielding.py) | Calculates relative shielding factors |
-| [sep_weighting.py](sep_weighting.py) | Builds solar energetic proton fluence weights |
-| [error.py](error.py) | Estimates dose, plateau, and shielding-factor uncertainty |
-| [results.py](results.py) | Generates comparison plots |
-| [Analysis/tables/](Analysis/tables/) / [Analysis/graphs/](Analysis/graphs/) | Saved results and figures |
-
