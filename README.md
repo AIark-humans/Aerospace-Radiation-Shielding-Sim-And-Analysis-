@@ -1,8 +1,10 @@
 # Flexible Polymer Radiation Shielding
 
-I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I developed a Geant4 simulation and analysis workflow to model proton transport through TPU, PDMS, polyimide, and HDPE and compare their shielding performance at equal **areal densities**: the mass of shielding per unit area. I benchmarked simulated proton stopping power for polyethylene and Kapton against NIST PSTAR reference data.
+I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I developed a Geant4 simulation and analysis workflow to model proton transport through TPU, PDMS, polyimide, and HDPE and compare their shielding performance at equal **areal densities** (the mass of shielding per unit area). I benchmarked simulated proton stopping power for polyethylene and Kapton against NIST PSTAR reference data.
 
-This project was **accepted for a poster presentation at the 2026 Materials Research Society Fall Meeting**; the presentation was withdrawn.
+Materials Research Society accepted this project for a poster presentation at its **2026 Fall Meeting**. The presentation was withdrawn.
+
+[Results](#results) · [Methodology](#methodology) · [Validation](#validation) · [Repository structure](#repository-structure) · [PCB research extension](#research-extension-pcb-radiation-transport)
 
 ## Results
 
@@ -17,13 +19,17 @@ In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass effi
 
 These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means matching HDPE's stopping areal density; a lower factor means more mass was needed to reach the detected dose plateau. This is a mass-efficiency metric, rather than the fraction of radiation blocked.
 
-![Relative shielding factors across proton energies, with solar-proton weights shown as bars.](Analysis/graphs/all_materials_f_for_energies.png)
+<p align="center">
+  <a href="Analysis/graphs/all_materials_f_for_energies.png"><img src="Analysis/graphs/all_materials_f_for_energies.png" alt="Relative shielding factors across proton energies, with solar-proton weights shown as bars" width="720"></a>
+  <br>
+  <em>The lines show how the comparison changes with proton energy. The bars show how strongly each energy contributes to the weighted result.</em>
+</p>
 
-*The lines show how the comparison changes with proton energy. The bars show how strongly each energy contributes to the weighted result.*
-
-![Areal density at the detected dose plateau for each material across proton energies.](Analysis/graphs/all_materials_plateau_start_vs_energy.png)
-
-*The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.*
+<p align="center">
+  <a href="Analysis/graphs/all_materials_plateau_start_vs_energy.png"><img src="Analysis/graphs/all_materials_plateau_start_vs_energy.png" alt="Areal density at the detected dose plateau for each material across proton energies" width="720"></a>
+  <br>
+  <em>The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.</em>
+</p>
 
 The [archived perturbation intervals](Analysis/tables/relative_shielding_uncertainty.csv) use a legacy per-particle-type second moment and a three-sigma perturbation scale; they are not corrected sampling intervals. Updated code records whole-event weighted dose moments for future runs.
 
@@ -37,8 +43,6 @@ The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Ex
 | Thermoplastic polyurethane (TPU) | Flexible polymer candidate | `TPU` |
 | Polydimethylsiloxane (PDMS) | Silicone candidate | `Silicone` |
 | Polyimide | Kapton-based comparison | `Polyimide` |
-
-This repository documents the initial comparative screening of four shielding materials.
 
 ## Methodology
 
@@ -63,24 +67,28 @@ The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labele
 
 I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene and Kapton. The validation scripts also calculate CSDA range by integrating inverse stopping power, anchored to the PSTAR range at 5 MeV.
 
-![Geant4 and NIST PSTAR mass stopping power for polyethylene.](pstar_validation_new/data/HDPE_Stopping_Power.png)
+<p align="center">
+  <a href="pstar_validation_new/data/HDPE_Stopping_Power.png"><img src="pstar_validation_new/data/HDPE_Stopping_Power.png" alt="Geant4 and NIST PSTAR mass stopping power for polyethylene" width="720"></a>
+  <br>
+  <em>The polyethylene comparison checks how closely the simulated proton energy loss follows the reference data.</em>
+</p>
 
-*The polyethylene comparison checks how closely the simulated proton energy loss follows the reference data.*
-
-![Geant4-derived and NIST PSTAR CSDA range for Kapton.](pstar_validation_new/data/Kapton_CSDA_Range.png)
-
-*The Kapton range comparison uses the stopping-power integration described above.*
+<p align="center">
+  <a href="pstar_validation_new/data/Kapton_CSDA_Range.png"><img src="pstar_validation_new/data/Kapton_CSDA_Range.png" alt="Geant4-derived and NIST PSTAR CSDA range for Kapton" width="720"></a>
+  <br>
+  <em>The Kapton range comparison uses the stopping-power integration described above.</em>
+</p>
 
 Across the 51 saved energy points from 5 to 500 MeV, the normalized stopping-power RMSE is 1.40% for polyethylene and 0.55% for Kapton; this checks reference-material transport rather than validating all candidate polymers or tissue dose.
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
 
-## Repository Structure
+## Repository structure
 
 | File or folder | Purpose |
 | --- | --- |
 | [AeroSpaceSim_HDPE/](AeroSpaceSim_HDPE/) | HDPE simulation and saved sweep data |
-| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS simulation and data; labelled `Silicone` internally |
+| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS simulation and saved sweep data (labeled `Silicone` internally) |
 | [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide simulation and data |
 | [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU simulation and data |
 | [pstar_validation_new/](pstar_validation_new/) | Stopping-power validation code and PSTAR comparisons |
@@ -94,7 +102,7 @@ The reference tables, comparison script, and remaining validation figures are in
 | [results.py](results.py) | Generates comparison plots |
 | [Analysis/tables/](Analysis/tables/) / [Analysis/graphs/](Analysis/graphs/) | Saved results and figures |
 
-## Research Extension: PCB Radiation Transport
+## Research extension: PCB radiation transport
 
 As an extension of the flexible-polymer shielding study, I explored how the radiation-transport methodology could be applied to spacecraft electronics rather than a tissue phantom. This supplementary model investigates energy deposition in sensitive silicon regions and provides a starting point for future evaluation of flexible shielding configurations around electronics.
 
@@ -108,14 +116,18 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
 
 | Layer | Geant4 material | Default thickness |
 | --- | --- | ---: |
-| 1 | Aluminium (`G4_Al`) | 1 mm |
+| 1 | Aluminum (`G4_Al`) | 1 mm |
 | 2 | Polyethylene (`G4_POLYETHYLENE`) | 1 mm |
 | 3 | Polyimide (`G4_KAPTON`) | 1 mm |
 
-![Simulated PCB behind three dummy shield layers, outlined in blue, gold, and teal.](assets/pcb/pcb-model.png)
+<p align="center">
+  <a href="assets/pcb/pcb-model.png"><img src="assets/pcb/pcb-model.png" alt="Simulated PCB behind three dummy shield layers, outlined in blue, gold, and teal" width="560"></a>
+  <br>
+  <em>The colored outlines mark the three dummy layers. Purple regions show the silicon dies.</em>
+</p>
 
-*The coloured outlines mark the three dummy layers. Purple regions show the silicon dies.*
-
-![Cyan proton track through the three dummy layers and into the PCB's memory die.](assets/pcb/pcb-proton-event.png)
-
-*In this 40 MeV replay, a modeled memory cell crossed the upset threshold.*
+<p align="center">
+  <a href="assets/pcb/pcb-proton-event.png"><img src="assets/pcb/pcb-proton-event.png" alt="Cyan proton track through the three dummy layers and into the PCB's memory die" width="560"></a>
+  <br>
+  <em>In this 40 MeV replay, a modeled memory cell crossed the upset threshold.</em>
+</p>
