@@ -64,6 +64,30 @@ The completed run covered **4,296 cases at 10,000 primaries each**, for
 8,183 histories. The 40 MeV controls produced two candidate histories on the
 bare board and four behind 3 mm of aluminum. Each control used 10,000 primaries.
 
+### PCB material comparison
+
+The four polymers share the same 700 energy and areal-density settings,
+with 10,000 primaries at each setting and 7,000,000 per material. The
+reference subset uses the 12 historical HDPE plateau-start densities at
+20–75 MeV, with 120,000 primaries per material. Each setting has equal
+weight in its summary. [Reference densities](Analysis/tables/compare_thickness.csv)
+
+| Material | Full-grid candidate histories | Full-grid candidate histories per 10,000 primaries | Full-grid primary transmission | Reference-grid candidate histories per 10,000 primaries |
+| --- | ---: | ---: | ---: | ---: |
+| HDPE | 840 | 1.20 | 56.87% | 6.33 |
+| PDMS | 929 | 1.33 | 59.72% | 5.67 |
+| Polyimide | 875 | 1.25 | 60.41% | 4.92 |
+| TPU | 808 | 1.15 | 58.92% | 4.50 |
+
+TPU recorded the lowest candidate frequency in both summaries. HDPE
+recorded the lowest primary transmission across the full grid.
+
+To reproduce the full-grid comparison, use the board rows in `sweep.csv`.
+Group by `shield_material` and sum `events_with_seu_candidate`,
+`primary_exit_count`, and `primaries`. PDMS is labeled `Silicone` in
+the CSV. Apply the 12 matched energy and density pairs for the reference
+subset.
+
 ## Results
 
 In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass efficiency** under the **20–75 MeV solar-proton weighting** used here.
