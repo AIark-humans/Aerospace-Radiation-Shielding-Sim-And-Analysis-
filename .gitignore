@@ -1,0 +1,4 @@
+/build/
+/outputs/
+/pcb_*.csv
+__pycache__/

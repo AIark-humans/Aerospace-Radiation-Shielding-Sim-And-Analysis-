@@ -4,6 +4,66 @@ I investigated whether flexible polymers could provide proton radiation shieldin
 
 This project was **accepted for a poster presentation at the 2026 Materials Research Society Fall Meeting**; the presentation was withdrawn.
 
+## PCB study
+
+The material sweeps, HDPE–PDMS reference comparison, additive and multilayer
+screen, stopping scans, and electronics controls share a populated four-layer
+PCB detector. The four material launchers build the same simulator with their
+material selected by default. [Shared Geant4 source](simulation/shielding/)
+
+The default proton beam samples the 90 × 65 mm shield face. The PCB scorer
+collects ionizing deposits in the modeled microcontroller and memory cells.
+It records a candidate when the estimated collected charge reaches 0.20 fC
+within 100 ps. The conversion assumes full charge collection. The board-level
+candidate count records each qualifying primary history once.
+
+The simulator separates case selection, shield geometry, transport scoring,
+silicon-cell scoring, and CSV output. The batch runner checks every case and
+primary count before marking a batch complete. It clears stale completion
+markers before retries and records the seed and executable hash.
+
+### Build and run
+
+Use CMake, a C++17 compiler, and Geant4 with its physics datasets installed.
+Set `Geant4_DIR` to the directory containing `Geant4Config.cmake`.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGeant4_DIR=/path/to/geant4/lib/cmake/Geant4
+cmake --build build --config Release --target shieldingSweep
+build/simulation/shielding/shieldingSweep --material HDPE --energy 40 --areal-density 1.1 --events 10000 --output outputs/pcb_hdpe_40MeV.csv
+```
+
+For a Visual Studio build, use
+`build/simulation/shielding/Release/shieldingSweep.exe`. Point
+`GEANT4_DATA_DIR` to the physics datasets if Geant4 does not find them.
+
+Run all five study modes with Python 3.11 or newer. Use the executable path
+from your build in this command.
+
+```sh
+python simulation/run_pcb_study.py --executable build/simulation/shielding/shieldingSweep
+```
+
+| Study | Cases | Grid |
+| --- | ---: | --- |
+| Material sweep | 2,800 | Four polymers, 5–100 MeV by 5 MeV, and 0.1–3.5 g/cm² by 0.1 g/cm² |
+| HDPE–PDMS reference | 24 | Two materials at the historical HDPE tissue-dose plateau starts for 12 energies |
+| Additives and multilayers | 540 | 45 shield formulations at the 12 reference settings |
+| Stopping | 930 | 40% HDPE composite and 95% hydrated PDMS across the retained energy and density grids |
+| Electronics controls | 2 | Bare PCB and PCB behind 3 mm of aluminum at 40 MeV |
+
+The runner writes three summary rows per case, one each for the board,
+microcontroller, and memory. The CSVs under `outputs/pcb_study_10000/` include
+primary shield transmission, silicon ionizing energy, and upset-candidate counts. Join the
+`_candidates.csv` files by `case_id` for event and cell details. Reference runs
+also produce particle-type and track CSVs. Use `--study` to select a subset
+and `--workers` to set the number of parallel Geant4 processes.
+
+The completed run covered **4,296 cases at 10,000 primaries each**, for
+42,960,000 primary histories. The PCB recorded 8,201 candidate cells across
+8,183 histories. The 40 MeV controls produced two candidate histories on the
+bare board and four behind 3 mm of aluminum. Each control used 10,000 primaries.
+
 ## Results
 
 In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass efficiency** under the **20–75 MeV solar-proton weighting** used here.
@@ -75,11 +135,11 @@ Across the 51 saved energy points from 5 to 500 MeV, the normalized stopping-pow
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
 
-## Electronics Radiation Transport Model
+## Three-layer PCB reference example
 
 The Geant4 model uses a populated 80 × 55 mm four-layer PCB. Sensitive silicon cells in the microcontroller and memory register single-event upset (SEU) candidates when estimated collected charge reaches 0.20 fC within 100 ps under the default settings.
 
-The board is a separate simulation extension, not the tissue-phantom material ranking. The sensitive-cell charge threshold is a generic screening assumption, not a device-calibrated bit-flip rate.
+The original `matTest` executable demonstrates PCB transport and event replay with a three-layer shield. Its sensitive-cell threshold is a generic screening assumption.
 
 ### Reference multilayer shielding configuration
 
@@ -103,12 +163,14 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
 
 | File or folder | Purpose |
 | --- | --- |
-| [AeroSpaceSim_HDPE/](AeroSpaceSim_HDPE/) | HDPE simulation and saved sweep data |
-| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS simulation and data; labelled `Silicone` internally |
-| [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide simulation and data |
-| [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU simulation and data |
+| [AeroSpaceSim_HDPE/](AeroSpaceSim_HDPE/) | HDPE PCB launcher and archived tissue-sweep data |
+| [AeroSpaceSim_PDMS/](AeroSpaceSim_PDMS/) | PDMS PCB launcher and archived tissue-sweep data, labelled `Silicone` |
+| [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide PCB launcher and archived tissue-sweep data |
+| [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU PCB launcher and archived tissue-sweep data |
 | [pstar_validation_new/](pstar_validation_new/) | Stopping-power validation code and PSTAR comparisons |
-| [PCBModel/](PCBModel/) | Separate reference PCB transport simulation and modeled upset candidates |
+| [simulation/shielding/](simulation/shielding/) | Shared simulation for the five PCB studies |
+| [simulation/run_pcb_study.py](simulation/run_pcb_study.py) | Runs, validates, resumes, and combines PCB batches |
+| [PCBModel/](PCBModel/) | Original three-layer PCB transport example |
 | [analysis.py](analysis.py) | Entry point for the Python analysis |
 | [processing.py](processing.py) | Combines the shielding-sweep CSVs |
 | [plateau_detection.py](plateau_detection.py) | Detects dose plateaus using piecewise-linear curves |
