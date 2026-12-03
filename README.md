@@ -2,6 +2,8 @@
 
 I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I built Geant4 models of proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal density** (mass per unit area). I checked my proton stopping-power calculations for polyethylene and Kapton against NIST PSTAR data.
 
+**Status:** Original simulation study completed; analysis code updated, with the original results retained.
+
 [Results](#results) · [Methodology](#methodology) · [Validation](#validation) · [Repository structure](#repository-structure) · [PCB research extension](#research-extension-pcb-radiation-transport)
 
 ## Results
@@ -60,6 +62,10 @@ I simulated protons passing through a shield and into a tissue phantom, then mea
 | Fluence-weighted comparison | 20–75 MeV, using the approximation in `sep_weighting.py` |
 
 The analysis combines the simulation outputs, finds the start of each dose plateau, compares the required areal density against HDPE, and estimates uncertainty by perturbing the dose curves. The saved data contain **700 sweep points per material**.
+
+### Related research
+
+This study grew out of [HELIOS](https://github.com/AIark-humans/MaterialTest-PUBLIC), where we originally compared shields at equal physical thickness. Here, I instead compared the areal density needed to reach a detected dose plateau, focusing on shielding mass rather than thickness. Areal density is the mass per unit area, so at the same coverage area it allows a comparison at equal shielding mass. The studies use different scoring geometries and performance metrics, so their numerical results are not directly interchangeable.
 
 ### Solar-proton weighting
 
@@ -133,3 +139,7 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
   <br>
   <em>In this 40 MeV replay, a modeled memory cell crossed the upset threshold.</em>
 </p>
+
+## Future work
+
+The updated analysis and whole-event dose scoring are available for future simulations, but the original sweep has not been rerun. The reference PCB simulation could also be extended to compare flexible shielding around electronics.
