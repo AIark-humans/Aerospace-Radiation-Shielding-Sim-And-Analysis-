@@ -1,8 +1,6 @@
 # Flexible Polymer Radiation Shielding
 
-I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I developed a Geant4 simulation and analysis workflow to model proton transport through TPU, PDMS, polyimide, and HDPE and compare their shielding performance at equal **areal densities** (the mass of shielding per unit area). I benchmarked simulated proton stopping power for polyethylene and Kapton against NIST PSTAR reference data.
-
-Materials Research Society accepted this project for a poster presentation at its **2026 Fall Meeting**. The presentation was withdrawn.
+I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I built Geant4 models of proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal density** (mass per unit area). I checked my proton stopping-power calculations for polyethylene and Kapton against NIST PSTAR data.
 
 [Results](#results) · [Methodology](#methodology) · [Validation](#validation) · [Repository structure](#repository-structure) · [PCB research extension](#research-extension-pcb-radiation-transport)
 
@@ -34,6 +32,10 @@ These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_e
 The [archived perturbation intervals](Analysis/tables/relative_shielding_uncertainty.csv) use a legacy per-particle-type second moment and a three-sigma perturbation scale; they are not corrected sampling intervals. Updated code records whole-event weighted dose moments for future runs.
 
 The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Excluding those bins and renormalizing the retained weights gives TPU approximately 0.962 instead of 0.964. The updated analysis rejects sweep-edge endpoints. Archived raw dose columns use Geant4 internal units; the current exporter and analysis convert them to Gy/Sv. Original data and tables are retained unchanged.
+
+## Recognition
+
+Poster accepted for the 2026 Materials Research Society Fall Meeting.
 
 ## Materials
 
