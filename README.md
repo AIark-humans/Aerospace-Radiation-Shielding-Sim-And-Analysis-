@@ -2,7 +2,7 @@
 
 I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I built Geant4 models of proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal density** (mass per unit area). I checked my proton stopping-power calculations for polyethylene and Kapton against NIST PSTAR data.
 
-**Status:** Original simulation study completed; analysis code updated, with the original results retained.
+**Status:** Ongoing research; original simulation study completed and analysis code updated, with the original results retained.
 
 [Results](#results) · [Methodology](#methodology) · [Validation](#validation) · [Repository structure](#repository-structure) · [PCB research extension](#research-extension-pcb-radiation-transport)
 
