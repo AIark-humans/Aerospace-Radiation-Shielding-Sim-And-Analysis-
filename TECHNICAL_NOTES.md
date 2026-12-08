@@ -1,14 +1,12 @@
 # Flexible Polymer Radiation Shielding
 
-I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I built Geant4 models of proton transport through TPU, PDMS, polyimide, and HDPE and compared their shielding performance at equal **areal density** (mass per unit area). I checked my proton stopping-power calculations for polyethylene and Kapton against NIST PSTAR data.
+I investigated whether flexible polymers could provide proton radiation shielding comparable to high-density polyethylene (HDPE) without requiring more shielding mass. I built Geant4 models of proton transport through thermoplastic polyurethane (TPU), polydimethylsiloxane (PDMS), polyimide, and HDPE and compared their shielding performance at equal **areal density** (mass per unit area). I checked my proton stopping-power calculations for polyethylene and Kapton against the National Institute of Standards and Technology (NIST) PSTAR proton stopping-power and range database.
 
 **Status:** Ongoing research; original simulation study completed and analysis code updated, with the original results retained.
 
-[Results](#results) · [Methodology](#methodology) · [Validation](#validation) · [Repository structure](#repository-structure) · [PCB research extension](#research-extension-pcb-radiation-transport)
-
 ## Results
 
-In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass efficiency** under the **20–75 MeV solar-proton weighting** used here.
+In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass efficiency** under the **20–75 megaelectronvolt (MeV) solar-proton weighting** used here.
 
 | Material | Weighted shielding factor relative to HDPE |
 | --- | ---: |
@@ -33,11 +31,11 @@ These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_e
 
 The [archived perturbation intervals](Analysis/tables/relative_shielding_uncertainty.csv) use a legacy per-particle-type second moment and a three-sigma perturbation scale; they are not corrected sampling intervals. Updated code records whole-event weighted dose moments for future runs.
 
-The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Excluding those bins and renormalizing the retained weights gives TPU approximately 0.962 instead of 0.964. The updated analysis rejects sweep-edge endpoints. Archived raw dose columns use Geant4 internal units; the current exporter and analysis convert them to Gy/Sv. Original data and tables are retained unchanged.
+The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Excluding those bins and renormalizing the retained weights gives TPU approximately 0.962 instead of 0.964. The updated analysis rejects sweep-edge endpoints. Archived raw dose columns use Geant4 internal units; the current exporter and analysis convert them to grays (Gy) and sieverts (Sv). Original data and tables are retained unchanged.
 
 ## Recognition
 
-Poster accepted for the 2026 Materials Research Society Fall Meeting in Boston, MA.
+Poster accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts.
 
 ## Materials
 
@@ -65,15 +63,15 @@ The analysis combines the simulation outputs, finds the start of each dose plate
 
 ### Related research
 
-This study grew out of [HELIOS](https://github.com/AIark-humans/MaterialTest-PUBLIC), where we originally compared shields at equal physical thickness. Here, I instead compared the areal density needed to reach a detected dose plateau, focusing on shielding mass rather than thickness. Areal density is the mass per unit area, so at the same coverage area it allows a comparison at equal shielding mass. The studies use different scoring geometries and performance metrics, so their numerical results are not directly interchangeable.
+This study grew out of [Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)](https://github.com/AIark-humans/MaterialTest-PUBLIC), where we originally compared shields at equal physical thickness. Here, I instead compared the areal density needed to reach a detected dose plateau, focusing on shielding mass rather than thickness. Areal density is the mass per unit area, so at the same coverage area it allows a comparison at equal shielding mass. The studies use different scoring geometries and performance metrics, so their numerical results are not directly interchangeable.
 
 ### Solar-proton weighting
 
-The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled JPL 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes a zero cumulative fluence at 100 MeV, differences adjacent values to approximate differential fluence, fits a power law, then integrates and normalizes 5 MeV bins centered at 20–75 MeV (17.5–77.5 MeV integration bounds). This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
+The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled Jet Propulsion Laboratory (JPL) 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes a zero cumulative fluence at 100 MeV, differences adjacent values to approximate differential fluence, fits a power law, then integrates and normalizes 5 MeV bins centered at 20–75 MeV (17.5–77.5 MeV integration bounds). This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
 
 ## Validation
 
-I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene and Kapton. The validation scripts also calculate CSDA range by integrating inverse stopping power, anchored to the PSTAR range at 5 MeV.
+I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene and Kapton. The validation scripts also calculate continuous slowing down approximation (CSDA) range by integrating inverse stopping power, anchored to the PSTAR range at 5 MeV.
 
 <p align="center">
   <a href="pstar_validation_new/data/HDPE_Stopping_Power.png"><img src="pstar_validation_new/data/HDPE_Stopping_Power.png" alt="Geant4 and NIST PSTAR mass stopping power for polyethylene" width="720"></a>
@@ -87,7 +85,7 @@ I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene a
   <em>The Kapton range comparison uses the stopping-power integration described above.</em>
 </p>
 
-Across the 51 saved energy points from 5 to 500 MeV, the normalized stopping-power RMSE is 1.40% for polyethylene and 0.55% for Kapton; this checks reference-material transport rather than validating all candidate polymers or tissue dose.
+Across the 51 saved energy points from 5 to 500 MeV, the normalized stopping-power root-mean-square error (RMSE) is 1.40% for polyethylene and 0.55% for Kapton; this checks reference-material transport rather than validating all candidate polymers or tissue dose.
 
 The reference tables, comparison script, and remaining validation figures are in [pstar_validation_new/data/](pstar_validation_new/data/).
 
@@ -100,9 +98,9 @@ The reference tables, comparison script, and remaining validation figures are in
 | [AeroSpaceSim_Polyimide/](AeroSpaceSim_Polyimide/) | Polyimide simulation and data |
 | [AeroSpaceSim_TPU/](AeroSpaceSim_TPU/) | TPU simulation and data |
 | [pstar_validation_new/](pstar_validation_new/) | Stopping-power validation code and PSTAR comparisons |
-| [PCBModel/](PCBModel/) | Supplementary electronics transport model and modeled upset candidates |
+| [PCBModel/](PCBModel/) | Supplementary printed circuit board (PCB) transport model and modeled upset candidates |
 | [analysis.py](analysis.py) | Entry point for the Python analysis |
-| [processing.py](processing.py) | Combines the shielding-sweep CSVs |
+| [processing.py](processing.py) | Combines the shielding-sweep comma-separated values (CSV) files |
 | [plateau_detection.py](plateau_detection.py) | Detects dose plateaus using piecewise-linear curves |
 | [rel_shielding.py](rel_shielding.py) | Calculates relative shielding factors |
 | [sep_weighting.py](sep_weighting.py) | Builds solar energetic proton fluence weights |
