@@ -1,6 +1,6 @@
 # Flexible Polymer Radiation Shielding
 
-**TL;DR:** I compared flexible polymers with HDPE using Geant4 simulations. TPU reached 96.4% of HDPE's shielding mass efficiency under the study's 20–75 MeV proton weighting.
+**Summary:** I compared flexible polymers with high-density polyethylene (HDPE) using Geant4 simulations. Thermoplastic polyurethane (TPU) reached 96.4% of HDPE's shielding mass efficiency under the study's 20–75 megaelectronvolt (MeV) proton weighting.
 
 **Status:** Ongoing research.
 
@@ -10,7 +10,7 @@ I wanted to see whether flexible shielding could offer comparable proton protect
 
 ## What I did
 
-I simulated proton transport through TPU, PDMS, polyimide and HDPE into a tissue phantom. I wrote analysis scripts to find where the dose reached a plateau and compare the required shielding mass against HDPE.
+I simulated proton transport through TPU, polydimethylsiloxane (PDMS), polyimide and HDPE into a tissue phantom. I wrote analysis scripts to find where the dose reached a plateau and compare the required shielding mass against HDPE.
 
 | Setting | Value |
 | --- | --- |
@@ -38,7 +38,7 @@ A factor of 1 means matching HDPE's stopping areal density; it does not mean blo
 
 ## External validation / Recognition
 
-I compared Geant4 stopping power with NIST PSTAR for polyethylene and Kapton. The normalized RMSE was 1.40% and 0.55%, respectively, across 51 energy points. This checks reference-material transport, not all candidate polymers or tissue dose.
+I compared Geant4 stopping power with the National Institute of Standards and Technology (NIST) PSTAR proton stopping-power and range database for polyethylene and Kapton. The normalized root-mean-square error (RMSE) was 1.40% and 0.55%, respectively, across 51 energy points. This checks reference-material transport, not all candidate polymers or tissue dose.
 
 ![Polyethylene stopping power comparison](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/HDPE_Stopping_Power.png)
 
@@ -46,6 +46,6 @@ I compared Geant4 stopping power with NIST PSTAR for polyethylene and Kapton. Th
 
 ![Kapton range comparison](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/Kapton_CSDA_Range.png)
 
-My poster was accepted for the 2026 Materials Research Society Fall Meeting in Boston, MA. I later withdrew it.
+My poster was accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts. I later withdrew it.
 
-[Results](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/Analysis/tables/) · [Validation code and data](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/) · [Technical notes and supplementary PCB simulation](TECHNICAL_NOTES.md)
+[Results](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/Analysis/tables/) · [Validation code and data](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/) · [Technical notes and supplementary printed circuit board (PCB) simulation](TECHNICAL_NOTES.md)
