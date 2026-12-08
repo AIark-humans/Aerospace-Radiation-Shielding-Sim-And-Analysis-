@@ -30,9 +30,13 @@ I simulated proton transport through TPU, polydimethylsiloxane (PDMS), polyimide
 | PDMS | 0.924 |
 | Polyimide | 0.921 |
 
-![Shielding factor by proton energy](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/Analysis/graphs/all_materials_f_for_energies.png)
+<p align="center">
+  <img src="Analysis/graphs/all_materials_f_for_energies.png" alt="Shielding factor by proton energy" width="640">
+</p>
 
-![Areal density at the dose plateau](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/Analysis/graphs/all_materials_plateau_start_vs_energy.png)
+<p align="center">
+  <img src="Analysis/graphs/all_materials_plateau_start_vs_energy.png" alt="Areal density at the dose plateau" width="640">
+</p>
 
 A factor of 1 means matching HDPE's stopping areal density; it does not mean blocking all radiation. Excluding unresolved 70 and 75 MeV sweep-edge endpoints gives TPU approximately 0.962. The archived uncertainty estimates have limitations, and the updated code has not been used to rerun the original sweep.
 
@@ -40,11 +44,17 @@ A factor of 1 means matching HDPE's stopping areal density; it does not mean blo
 
 I compared Geant4 stopping power with the National Institute of Standards and Technology (NIST) PSTAR proton stopping-power and range database for polyethylene and Kapton. The normalized root-mean-square error (RMSE) was 1.40% and 0.55%, respectively, across 51 energy points. This checks reference-material transport, not all candidate polymers or tissue dose.
 
-![Polyethylene stopping power comparison](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/HDPE_Stopping_Power.png)
+<p align="center">
+  <img src="pstar_validation_new/data/HDPE_Stopping_Power.png" alt="Polyethylene stopping power comparison" width="640">
+</p>
 
-![Kapton stopping power comparison](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/Kapton_Stopping_Power.png)
+<p align="center">
+  <img src="pstar_validation_new/data/Kapton_Stopping_Power.png" alt="Kapton stopping power comparison" width="640">
+</p>
 
-![Kapton range comparison](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-/blob/main/pstar_validation_new/data/Kapton_CSDA_Range.png)
+<p align="center">
+  <img src="pstar_validation_new/data/Kapton_CSDA_Range.png" alt="Kapton range comparison" width="640">
+</p>
 
 My poster was accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts. I later withdrew it.
 

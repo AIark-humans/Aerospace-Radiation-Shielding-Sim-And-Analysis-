@@ -18,13 +18,13 @@ In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass effi
 These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means matching HDPE's stopping areal density; a lower factor means more mass was needed to reach the detected dose plateau. This is a mass-efficiency metric, rather than the fraction of radiation blocked.
 
 <p align="center">
-  <a href="Analysis/graphs/all_materials_f_for_energies.png"><img src="Analysis/graphs/all_materials_f_for_energies.png" alt="Relative shielding factors across proton energies, with solar-proton weights shown as bars" width="720"></a>
+  <a href="Analysis/graphs/all_materials_f_for_energies.png"><img src="Analysis/graphs/all_materials_f_for_energies.png" alt="Relative shielding factors across proton energies, with solar-proton weights shown as bars" width="640"></a>
   <br>
   <em>The lines show how the comparison changes with proton energy. The bars show how strongly each energy contributes to the weighted result.</em>
 </p>
 
 <p align="center">
-  <a href="Analysis/graphs/all_materials_plateau_start_vs_energy.png"><img src="Analysis/graphs/all_materials_plateau_start_vs_energy.png" alt="Areal density at the detected dose plateau for each material across proton energies" width="720"></a>
+  <a href="Analysis/graphs/all_materials_plateau_start_vs_energy.png"><img src="Analysis/graphs/all_materials_plateau_start_vs_energy.png" alt="Areal density at the detected dose plateau for each material across proton energies" width="640"></a>
   <br>
   <em>The plateau comparison shows the mass per unit area required to reach the detected plateau. Lower values indicate less shielding mass.</em>
 </p>
@@ -74,13 +74,13 @@ The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labele
 I compared Geant4 mass stopping power against NIST PSTAR data for polyethylene and Kapton. The validation scripts also calculate continuous slowing down approximation (CSDA) range by integrating inverse stopping power, anchored to the PSTAR range at 5 MeV.
 
 <p align="center">
-  <a href="pstar_validation_new/data/HDPE_Stopping_Power.png"><img src="pstar_validation_new/data/HDPE_Stopping_Power.png" alt="Geant4 and NIST PSTAR mass stopping power for polyethylene" width="720"></a>
+  <a href="pstar_validation_new/data/HDPE_Stopping_Power.png"><img src="pstar_validation_new/data/HDPE_Stopping_Power.png" alt="Geant4 and NIST PSTAR mass stopping power for polyethylene" width="640"></a>
   <br>
   <em>The polyethylene comparison checks how closely the simulated proton energy loss follows the reference data.</em>
 </p>
 
 <p align="center">
-  <a href="pstar_validation_new/data/Kapton_CSDA_Range.png"><img src="pstar_validation_new/data/Kapton_CSDA_Range.png" alt="Geant4-derived and NIST PSTAR CSDA range for Kapton" width="720"></a>
+  <a href="pstar_validation_new/data/Kapton_CSDA_Range.png"><img src="pstar_validation_new/data/Kapton_CSDA_Range.png" alt="Geant4-derived and NIST PSTAR CSDA range for Kapton" width="640"></a>
   <br>
   <em>The Kapton range comparison uses the stopping-power integration described above.</em>
 </p>
@@ -127,13 +127,13 @@ The public `matTest` uses three equal-thickness reference layers as a separate e
 | 3 | Polyimide (`G4_KAPTON`) | 1 mm |
 
 <p align="center">
-  <a href="assets/pcb/pcb-model.png"><img src="assets/pcb/pcb-model.png" alt="Simulated PCB behind three dummy shield layers, outlined in blue, gold, and teal" width="560"></a>
+  <a href="assets/pcb/pcb-model.png"><img src="assets/pcb/pcb-model.png" alt="Simulated PCB behind three dummy shield layers, outlined in blue, gold, and teal" width="640"></a>
   <br>
   <em>The colored outlines mark the three dummy layers. Purple regions show the silicon dies.</em>
 </p>
 
 <p align="center">
-  <a href="assets/pcb/pcb-proton-event.png"><img src="assets/pcb/pcb-proton-event.png" alt="Cyan proton track through the three dummy layers and into the PCB's memory die" width="560"></a>
+  <a href="assets/pcb/pcb-proton-event.png"><img src="assets/pcb/pcb-proton-event.png" alt="Cyan proton track through the three dummy layers and into the PCB's memory die" width="640"></a>
   <br>
   <em>In this 40 MeV replay, a modeled memory cell crossed the upset threshold.</em>
 </p>
