@@ -6,7 +6,7 @@
 
 ## Problem
 
-I wanted to see whether flexible shielding could offer comparable proton protection without requiring substantially more mass. Unlike my earlier [HELIOS](https://github.com/AIark-humans/MaterialTest-PUBLIC) study, this comparison uses areal density (mass per unit area).
+I wanted to see whether flexible shielding could offer comparable proton protection without requiring substantially more mass. Unlike my earlier [Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)](https://github.com/AIark-humans/MaterialTest-PUBLIC) study, this comparison uses areal density (mass per unit area).
 
 ## What I did
 
