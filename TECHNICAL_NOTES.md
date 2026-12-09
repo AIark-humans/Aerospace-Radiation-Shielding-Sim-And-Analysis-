@@ -15,7 +15,7 @@ In the initial four-material comparison, **TPU reached 96.4% of HDPE's mass effi
 | PDMS | 0.924 |
 | Polyimide | 0.921 |
 
-These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means matching HDPE's stopping areal density; a lower factor means more mass was needed to reach the detected dose plateau. This is a mass-efficiency metric, rather than the fraction of radiation blocked.
+These values come from [shielding_effectiveness.csv](Analysis/tables/shielding_effectiveness.csv). A factor of 1 means the material reached the dose plateau at the same mass per unit area as HDPE. A lower factor means it required more mass per unit area.
 
 <p align="center">
   <a href="Analysis/graphs/all_materials_f_for_energies.png"><img src="Analysis/graphs/all_materials_f_for_energies.png" alt="Relative shielding factors across proton energies, with solar-proton weights shown as bars" width="640"></a>
@@ -35,7 +35,7 @@ The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Ex
 
 ## Recognition
 
-Poster accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts.
+The Materials Research Society accepted my poster for its 2026 Fall Meeting in Boston, Massachusetts. I later withdrew it.
 
 ## Materials
 
@@ -63,11 +63,11 @@ The analysis combines the simulation outputs, finds the start of each dose plate
 
 ### Related research
 
-This study grew out of [Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)](https://github.com/AIark-humans/MaterialTest-PUBLIC), where we originally compared shields at equal physical thickness. Here, I instead compared the areal density needed to reach a detected dose plateau, focusing on shielding mass rather than thickness. Areal density is the mass per unit area, so at the same coverage area it allows a comparison at equal shielding mass. The studies use different scoring geometries and performance metrics, so their numerical results are not directly interchangeable.
+This study grew out of [Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)](https://github.com/AIark-humans/MaterialTest-PUBLIC), where we originally compared shields at equal physical thickness. Here I compared the mass per unit area needed to reach the dose plateau. For shields covering the same area, that gives a direct comparison of the mass required. The studies use different scoring geometries and performance metrics, so their numerical results are not directly interchangeable.
 
 ### Solar-proton weighting
 
-The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled Jet Propulsion Laboratory (JPL) 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes a zero cumulative fluence at 100 MeV, differences adjacent values to approximate differential fluence, fits a power law, then integrates and normalizes 5 MeV bins centered at 20–75 MeV (17.5–77.5 MeV integration bounds). This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
+The cumulative fluence inputs at 1, 4, 10, 30 and 60 MeV are historically labeled Jet Propulsion Laboratory (JPL) 1991 in the source; the exact mission duration and confidence curve are not recorded. The calculation assumes zero cumulative fluence at 100 MeV. It takes differences between adjacent values to approximate differential fluence, fits a power law, and integrates it over 5 MeV bins centered from 20 to 75 MeV. The resulting weights cover 17.5–77.5 MeV and are normalized to sum to 1. This is an illustrative spectrum-weighted screening metric, not a mission-specific dose prediction. [JPL 1991 model](https://ntrs.nasa.gov/citations/19930071537).
 
 ## Validation
 
