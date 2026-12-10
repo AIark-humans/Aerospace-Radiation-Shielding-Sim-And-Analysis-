@@ -58,6 +58,6 @@ I compared Geant4 stopping power with the National Institute of Standards and Te
 
 ## Recognition
 
-My poster was accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts. I later withdrew it.
+My poster was accepted for the 2026 Materials Research Society Fall Meeting in Boston, Massachusetts.
 
 [Results](Analysis/tables/) · [Validation code and data](pstar_validation_new/) · [Technical notes and supplementary printed circuit board (PCB) simulation](TECHNICAL_NOTES.md)
