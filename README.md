@@ -4,6 +4,12 @@ I compared flexible polymers with high-density polyethylene (HDPE) using Geant4 
 
 **Status:** Ongoing research.
 
+<p align="center">
+  <img src="assets/pcb/pcb-model.png" alt="Geant4 render of the populated PCB behind a three-layer shield" width="640">
+  <br>
+  <a href="PCBModel/">Supplementary PCB model</a>
+</p>
+
 ## Research question
 
 How much material does each polymer need to reach the same dose-plateau criterion? My earlier [Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)](https://github.com/AIark-humans/MaterialTest-PUBLIC) study compared shields at equal thickness. Here I compared areal density (mass per unit area).
