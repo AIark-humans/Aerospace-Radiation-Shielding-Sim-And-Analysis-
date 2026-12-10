@@ -35,7 +35,7 @@ The original table includes unresolved sweep-edge endpoints at 70 and 75 MeV. Ex
 
 ## Recognition
 
-The Materials Research Society accepted my poster for its 2026 Fall Meeting in Boston, Massachusetts. I later withdrew it.
+The Materials Research Society accepted my poster for its 2026 Fall Meeting in Boston, Massachusetts.
 
 ## Materials
 
